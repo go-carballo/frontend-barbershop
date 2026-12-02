@@ -160,6 +160,10 @@ export const OverviewPage = () => {
     [appointments, todayIso],
   );
   const recent = useMemo(() => recentAppointments(appointments), [appointments]);
+  const serviceBreakdown = useMemo(
+    () => dashboardQuery.data?.serviceBreakdown ?? [],
+    [dashboardQuery.data],
+  );
 
   const canRenderChart = typeof navigator === "undefined" || !/jsdom/i.test(navigator.userAgent);
   const kpisLoading =
@@ -447,9 +451,9 @@ export const OverviewPage = () => {
         </SectionCard>
 
         <SectionCard tone="secondary" title="Ingresos por servicio">
-          {canRenderChart && dashboardQuery.data?.serviceBreakdown.length > 0 ? (
+          {canRenderChart && serviceBreakdown.length > 0 ? (
             <div className="space-y-3">
-              {dashboardQuery.data.serviceBreakdown.map((svc) => (
+              {serviceBreakdown.map((svc) => (
                 <div
                   key={svc.serviceName}
                   className="flex items-center justify-between rounded-lg bg-[var(--surface-panel)] p-3"

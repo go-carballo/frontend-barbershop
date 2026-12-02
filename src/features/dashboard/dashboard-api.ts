@@ -22,3 +22,9 @@ export interface DashboardStats {
 /** Fetch dashboard stats. Barber role filters by own appointments, admin/receptionist sees all. */
 export const getDashboardStatsRequest = (signal?: AbortSignal) =>
   http<DashboardStats>("/appointments/dashboard/stats", { signal });
+
+/** React Query cache keys for dashboard data. */
+export const dashboardKeys = {
+  all: ["dashboard"] as const,
+  stats: (userId: string) => ["dashboard", "stats", userId] as const,
+};
